@@ -26,11 +26,9 @@ public abstract class Program
 			.AddDefaultTokenProviders()
 			.AddDefaultUI();
 
-		builder.Services.AddAuthorization(options =>
-		{
-			options.AddPolicy(AuthorizationPolicies.AdminOnly, policy =>
+		builder.Services.AddAuthorizationBuilder()
+			.AddPolicy(AuthorizationPolicies.AdminOnly, policy =>
 				policy.RequireRole(RoleNames.Administrator));
-		});
 
 		builder.Services.AddControllersWithViews();
 		builder.Services.AddRazorPages();
